@@ -30,12 +30,14 @@
         {
             components = new System.ComponentModel.Container();
             splitContainer1 = new SplitContainer();
+            btnImportar = new Button();
             btnAgregar = new Button();
             label1 = new Label();
-            textBox1 = new TextBox();
+            txtAlumno = new TextBox();
             dgvAlumnos = new DataGridView();
             cmsAlumnos = new ContextMenuStrip(components);
             eliminarToolStripMenuItem = new ToolStripMenuItem();
+            ofdExcel = new OpenFileDialog();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -53,9 +55,10 @@
             // 
             // splitContainer1.Panel1
             // 
+            splitContainer1.Panel1.Controls.Add(btnImportar);
             splitContainer1.Panel1.Controls.Add(btnAgregar);
             splitContainer1.Panel1.Controls.Add(label1);
-            splitContainer1.Panel1.Controls.Add(textBox1);
+            splitContainer1.Panel1.Controls.Add(txtAlumno);
             // 
             // splitContainer1.Panel2
             // 
@@ -64,9 +67,19 @@
             splitContainer1.SplitterDistance = 81;
             splitContainer1.TabIndex = 0;
             // 
+            // btnImportar
+            // 
+            btnImportar.Location = new Point(491, 50);
+            btnImportar.Name = "btnImportar";
+            btnImportar.Size = new Size(94, 29);
+            btnImportar.TabIndex = 3;
+            btnImportar.Text = "IMPORTAR";
+            btnImportar.UseVisualStyleBackColor = true;
+            btnImportar.Click += btnImportar_Click;
+            // 
             // btnAgregar
             // 
-            btnAgregar.Location = new Point(489, 31);
+            btnAgregar.Location = new Point(491, 12);
             btnAgregar.Name = "btnAgregar";
             btnAgregar.Size = new Size(94, 29);
             btnAgregar.TabIndex = 2;
@@ -84,12 +97,13 @@
             label1.Text = "Buscar";
             label1.Click += label1_Click;
             // 
-            // textBox1
+            // txtAlumno
             // 
-            textBox1.Location = new Point(12, 33);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(431, 27);
-            textBox1.TabIndex = 0;
+            txtAlumno.Location = new Point(12, 33);
+            txtAlumno.Name = "txtAlumno";
+            txtAlumno.Size = new Size(431, 27);
+            txtAlumno.TabIndex = 0;
+            txtAlumno.TextChanged += textBox1_TextChanged;
             // 
             // dgvAlumnos
             // 
@@ -121,6 +135,10 @@
             eliminarToolStripMenuItem.Text = "Eliminar";
             eliminarToolStripMenuItem.Click += eliminarToolStripMenuItem_Click;
             // 
+            // ofdExcel
+            // 
+            ofdExcel.FileName = "openFileDialog1";
+            // 
             // FrmAlumnos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -130,6 +148,7 @@
             Name = "FrmAlumnos";
             Text = "Alumnos";
             Activated += FrmAlumnos_Activated;
+            Load += FrmAlumnos_Load;
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel1.PerformLayout();
             splitContainer1.Panel2.ResumeLayout(false);
@@ -144,10 +163,12 @@
 
         private SplitContainer splitContainer1;
         private DataGridView dgvAlumnos;
-        private TextBox textBox1;
+        private TextBox txtAlumno;
         private Button btnAgregar;
         private Label label1;
         private ContextMenuStrip cmsAlumnos;
         private ToolStripMenuItem eliminarToolStripMenuItem;
+        private Button btnImportar;
+        private OpenFileDialog ofdExcel;
     }
 }
